@@ -4,9 +4,8 @@ import { TMDB_API_KEY, TMDB_BASE_URL, imageUrl } from "@/constants/tmdb";
 import { useTheme } from "@/context/ThemeContext";
 import { MediaItem, useWatchlist } from "@/context/WatchlistContext";
 import { SeriesProgress, calculateTotalProgress, getSeriesProgress } from "@/utils/progressTracker";
-import { Ionicons } from "@expo/vector-icons";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-import { AlertCircle, Calendar, CheckCircle2, Clock, Play, Star } from "lucide-react";
+import { AlertCircle, Bookmark, Calendar, CheckCircle2, Clock, Heart, Play, Star } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import {
     ActivityIndicator,
@@ -343,20 +342,20 @@ export default function DetailsScreen() {
                             style={[styles.iconButton, { backgroundColor: colors.surface }]}
                             onPress={handleWatchlistToggle}
                         >
-                            <Ionicons
-                                name={inWatchlist ? "bookmark" : "bookmark-outline"}
+                            <Bookmark
                                 size={22}
                                 color={inWatchlist ? colors.accent : colors.text}
+                                fill={inWatchlist ? colors.accent : "none"}
                             />
                         </TouchableOpacity>
                         <TouchableOpacity
                             style={[styles.iconButton, { backgroundColor: colors.surface }]}
                             onPress={handleFavoritesToggle}
                         >
-                            <Ionicons
-                                name={inFavorites ? "heart" : "heart-outline"}
+                            <Heart
                                 size={22}
                                 color={inFavorites ? "#ef4444" : colors.text}
+                                fill={inFavorites ? "#ef4444" : "none"}
                             />
                         </TouchableOpacity>
                     </View>
